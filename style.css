@@ -49,6 +49,8 @@ h1 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; lett
 @media (hover: hover) { .lang button:hover { background: var(--bg); } }
 .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .search input { width: 290px; max-width: 100%; padding: 9px 14px; border: 1px solid var(--ink-2); border-radius: 6px; background: var(--surface); }
+.quiz-open { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; white-space: nowrap; }
+@media (hover: hover) { .quiz-open:hover, #q-next:hover { background: #2c444b; } }
 .search input::placeholder { color: var(--ink-2); }
 footer { margin-top: 24px; font-size: .8125rem; color: var(--ink-2); }
 
@@ -103,7 +105,8 @@ footer { margin-top: 24px; font-size: .8125rem; color: var(--ink-2); }
   header { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-bottom: 12px; }
   h1 { font-size: 1.2rem; }
   .tools { display: contents; }
-  .search { grid-column: 1 / -1; }
+  .search { grid-column: 1; }
+  .quiz-open { padding-inline: 10px; }
   .search input { width: 100%; min-height: 44px; }
   .lang .full { display: none; }
   .lang .short { display: inline; }
@@ -118,7 +121,7 @@ footer { margin-top: 24px; font-size: .8125rem; color: var(--ink-2); }
 }
 
 /* Dialog */
-dialog {
+#dialog {
   width: min(1180px, 100vw - 32px);
   height: min(780px, 100dvh - 32px);
   max-width: none; max-height: none;
@@ -127,7 +130,7 @@ dialog {
   overflow: hidden;
 }
 dialog:focus-visible { outline: none; }
-dialog[open] { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+#dialog[open] { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 dialog::backdrop { background: #16262bb3; }
 body:has(dialog[open]) { overflow: hidden; }
 
@@ -171,9 +174,32 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 .note { margin: 12px 0 0; font-size: .8125rem; color: var(--ink-2); }
 .more { margin: 16px 0 0; }
 
+/* Quiz */
+#quiz { width: min(620px, 100vw - 24px); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 10px; background: var(--surface); color: var(--ink); overflow-y: auto; }
+.q-body { padding: clamp(16px, 4vw, 28px); }
+.q-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.q-head h2 { font-size: 1.25rem; }
+.q-text { margin: 16px 0; font-size: 1.125rem; outline: none; }
+.q-options { display: grid; gap: 8px; }
+.q-options button { min-height: 48px; padding: 10px 14px; border: 1px solid var(--ink-2); border-radius: 6px; background: #fff; color: var(--ink); text-align: left; line-height: 1.35; }
+@media (hover: hover) { .q-options button:enabled:hover { background: var(--bg); } }
+.q-options button:disabled { cursor: default; border-color: var(--line); color: var(--ink-2); }
+.q-options button.right { background: #cfe8c6; border-color: #2c6a2a; color: var(--ink); font-weight: 600; }
+.q-options button.wrong { background: #f8d3cb; border-color: #a5301c; color: var(--ink); }
+.q-options .right::before { content: "✓ "; }
+.q-options .wrong::before { content: "✗ "; }
+.q-result { margin: 14px 0 0; font-weight: 600; }
+.q-result:empty { display: none; }
+.q-result.right { color: #245a22; }
+.q-result.wrong { color: #97290f; }
+.q-hint { margin: 10px 0 0; color: var(--ink-2); }
+.q-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.q-actions button, #q-close { min-height: 44px; padding: 8px 16px; border: 1px solid var(--ink-2); border-radius: 6px; background: none; }
+#q-next { margin-left: auto; border-color: var(--ink); background: var(--ink); color: #fff; }
+
 /* Small screens: details fill the screen, with navigation always in reach. */
 @media (max-width: 800px), (max-height: 500px) {
-  dialog { width: 100vw; height: 100dvh; border-radius: 0; }
+  #dialog { width: 100vw; height: 100dvh; border-radius: 0; }
   .details { padding: 0 max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) 16px; overscroll-behavior: contain; }
   .bar { position: sticky; top: 0; z-index: 1; margin: 0 -16px 10px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
   .controls button, .bar button { min-width: 44px; min-height: 44px; }
@@ -186,7 +212,7 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 }
 /* Upright: model above, details below. On its side, the two stay next to each other. */
 @media (max-width: 800px) and (orientation: portrait) {
-  dialog[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 44dvh minmax(0, 1fr); }
+  #dialog[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 44dvh minmax(0, 1fr); }
   .details { padding-left: max(16px, env(safe-area-inset-left)); }
 }
 @media (prefers-reduced-motion: reduce) { .cell { transition: none; } }

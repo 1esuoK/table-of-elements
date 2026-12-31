@@ -193,6 +193,7 @@ function open(el) {
     ['phase', t.phases[el.phase]],
     ['melt', temperature(el.melt)],
     ['boil', temperature(el.boil)],
+    ['radius', `${el.radius} pm (${t.covalent})`],
     ['density', el.density == null ? null : `${num(el.density)} ${el.dunit}`],
     ['en', el.en == null ? null : `${num(el.en)} (Pauling)`],
     ['ion', el.ion == null ? null : `${num(el.ion)} kJ/mol`],
