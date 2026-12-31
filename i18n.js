@@ -55,7 +55,7 @@ window.I18N = {
     empty: 'Không tìm thấy nguyên tố nào. Hãy thử tên khác hoặc bỏ bộ lọc.',
     credit: 'Dữ liệu từ <a href="https://github.com/Bowserinator/Periodic-Table-JSON">Periodic-Table-JSON</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), có chỉnh sửa.',
     noWebgl: 'Mô hình 3D cần WebGL, nhưng trình duyệt này không hỗ trợ.',
-    pause: 'Tạm dừng', play: 'Chạy', zoomIn: 'Phóng to', zoomOut: 'Thu nhỏ', reset: 'Đặt lại góc nhìn', close: 'Đóng',
+    pause: 'Tạm dừng', play: 'Chạy', zoomIn: 'Phóng to', zoomOut: 'Thu nhỏ', reset: 'Đặt lại', close: 'Đóng',
     shells: 'Các lớp electron',
     properties: 'Tính chất',
     note: 'Đây là mô hình Bohr đơn giản hóa. Electron thật không chuyển động theo quỹ đạo cố định, và kích thước không theo đúng tỉ lệ.',

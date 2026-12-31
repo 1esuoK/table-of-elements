@@ -39,7 +39,7 @@ function applyLanguage() {
   applyFilter();
 }
 $('lang').addEventListener('click', e => {
-  const choice = e.target.dataset.lang;
+  const choice = e.target.closest('button')?.dataset.lang;
   if (!choice) return;
   lang = choice;
   try { localStorage.setItem(LANG_KEY, lang); } catch { /* See above. */ }
@@ -119,6 +119,17 @@ function applyFilter() {
   const found = new Set(matches());
   elements.forEach((el, i) => cells[i].classList.toggle('dim', !found.has(el)));
   $('empty').textContent = found.size ? '' : t.empty;
+  if (found.size && found.size < elements.length) revealMatch([...found]);
+}
+// On phones the table scrolls sideways: if every match is off screen, scroll to the first one.
+function revealMatch(found) {
+  const box = $('scroller');
+  if (box.scrollWidth <= box.clientWidth) return;
+  const view = box.getBoundingClientRect();
+  const rects = found.map(el => cells[el.n - 1].getBoundingClientRect());
+  if (rects.some(c => c.left >= view.left && c.right <= view.right)) return;
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  box.scrollBy({ left: rects[0].left - view.left - (view.width - rects[0].width) / 2, behavior: smooth ? 'smooth' : 'auto' });
 }
 $('search').addEventListener('input', applyFilter);
 $('search').addEventListener('keydown', e => {

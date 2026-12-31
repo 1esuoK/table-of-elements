@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9eeec">
   <title>Periodic Table of Elements</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
@@ -12,8 +13,8 @@
     <h1 data-i18n="title">Periodic Table of Elements</h1>
     <div class="tools">
       <div class="lang" id="lang" role="group" aria-label="Language" data-i18n-aria-label="language">
-        <button type="button" data-lang="en" lang="en">English</button>
-        <button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English"><span class="full">English</span><span class="short">EN</span></button>
+        <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt"><span class="full">Tiếng Việt</span><span class="short">VI</span></button>
       </div>
       <label class="search">
         <span class="sr" data-i18n="find">Find an element</span>
@@ -26,7 +27,7 @@
     <div class="chart">
       <div class="legend" id="legend" role="group" aria-label="Filter by category" data-i18n-aria-label="filter"></div>
       <p class="empty" id="empty" role="status"></p>
-      <div class="scroller"><div class="table" id="table" role="group" aria-label="Elements" data-i18n-aria-label="elements"></div></div>
+      <div class="scroller" id="scroller"><div class="table" id="table" role="group" aria-label="Elements" data-i18n-aria-label="elements"></div></div>
     </div>
   </main>
 
