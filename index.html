@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Periodic Table of Elements</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 data-i18n="title">Periodic Table of Elements</h1>
+    <div class="tools">
+      <div class="lang" id="lang" role="group" aria-label="Language" data-i18n-aria-label="language">
+        <button type="button" data-lang="en" lang="en">English</button>
+        <button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
+      </div>
+      <label class="search">
+        <span class="sr" data-i18n="find">Find an element</span>
+        <input id="search" type="search" placeholder="Name, symbol or number" data-i18n-placeholder="placeholder" autocomplete="off">
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <div class="chart">
+      <div class="legend" id="legend" role="group" aria-label="Filter by category" data-i18n-aria-label="filter"></div>
+      <p class="empty" id="empty" role="status"></p>
+      <div class="scroller"><div class="table" id="table" role="group" aria-label="Elements" data-i18n-aria-label="elements"></div></div>
+    </div>
+  </main>
+
+  <footer id="credit">
+    Data from <a href="https://github.com/Bowserinator/Periodic-Table-JSON">Periodic-Table-JSON</a>,
+    summaries from Wikipedia (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), with corrections.
+  </footer>
+
+  <dialog id="dialog" aria-labelledby="d-name">
+    <section class="stage" id="stage">
+      <canvas id="canvas" role="img"></canvas>
+      <p class="stage-error" id="stage-error" data-i18n="noWebgl" hidden>The 3D model needs WebGL, which isn't available in this browser.</p>
+      <ul class="key">
+        <li><i class="p"></i><span id="k-p"></span></li>
+        <li><i class="n"></i><span id="k-n"></span></li>
+        <li><i class="e"></i><span id="k-e"></span></li>
+      </ul>
+      <div class="controls">
+        <button type="button" id="play"></button>
+        <button type="button" id="zoom-out" aria-label="Zoom out" data-i18n-aria-label="zoomOut">−</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in" data-i18n-aria-label="zoomIn">+</button>
+        <button type="button" id="reset" data-i18n="reset">Reset view</button>
+      </div>
+    </section>
+
+    <section class="details" id="details" tabindex="-1">
+      <div class="bar">
+        <button type="button" id="prev">← <span></span></button>
+        <button type="button" id="next"><span></span> →</button>
+        <button type="button" id="close" data-i18n="close">Close</button>
+      </div>
+      <div class="title">
+        <div class="big" id="d-symbol"></div>
+        <div>
+          <h2 id="d-name"></h2>
+          <p id="d-sub"></p>
+        </div>
+      </div>
+      <p class="summary" id="d-summary"></p>
+      <h3 data-i18n="shells">Electron shells</h3>
+      <div class="shells" id="d-shells"></div>
+      <p class="config" id="d-config"></p>
+      <h3 data-i18n="properties">Properties</h3>
+      <dl id="d-props"></dl>
+      <p class="more"><a id="d-link" target="_blank" rel="noopener"></a></p>
+      <p class="note" data-i18n="note">The model is a simplified Bohr diagram. Real electrons don't follow fixed orbits, and sizes aren't to scale.</p>
+    </section>
+  </dialog>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="data.vi.js"></script>
+  <script src="i18n.js"></script>
+  <script src="atom.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

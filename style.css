@@ -1,0 +1,149 @@
+:root {
+  --ink: #16262b;
+  --ink-2: #4a5c61;
+  --bg: #e9eeec;
+  --surface: #fbfcfb;
+  --line: #c5cfcc;
+  --focus: #174ea6;
+}
+[data-cat="alkali-metal"]          { --c: #ee9a86; }
+[data-cat="alkaline-earth-metal"]  { --c: #f2bd74; }
+[data-cat="transition-metal"]      { --c: #ecdc8c; }
+[data-cat="post-transition-metal"] { --c: #b4d59b; }
+[data-cat="metalloid"]             { --c: #7fc9b3; }
+[data-cat="nonmetal"]              { --c: #8ccbe6; }
+[data-cat="noble-gas"]             { --c: #a5b1ee; }
+[data-cat="lanthanide"]            { --c: #e3b9dc; }
+[data-cat="actinide"]              { --c: #cfa0b8; }
+[data-cat="unknown"]               { --c: #cbd1cf; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  padding: clamp(16px, 2.4vw, 36px);
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+/* Avenir lacks some Vietnamese letters, so use fonts that have them all. */
+:lang(vi) { font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+header, main, footer { max-width: 1480px; margin-inline: auto; }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+h1 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.lang { display: flex; padding: 3px; border: 1px solid var(--ink-2); border-radius: 6px; background: var(--surface); }
+.lang button { min-height: 36px; padding: 4px 12px; border: 0; border-radius: 4px; background: none; font-size: .9375rem; white-space: nowrap; }
+.lang button:hover { background: var(--bg); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.search input { width: 290px; max-width: 100%; padding: 9px 14px; border: 1px solid var(--ink-2); border-radius: 6px; background: var(--surface); }
+.search input::placeholder { color: var(--ink-2); }
+footer { margin-top: 24px; font-size: .8125rem; color: var(--ink-2); }
+
+/* Table */
+.chart { position: relative; }
+.table { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 4px; }
+.cell {
+  container-type: inline-size;
+  aspect-ratio: 1 / 1.08;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--c);
+  text-align: left;
+  transition: opacity .15s, transform .15s;
+}
+.cell > span { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 7cqi 8cqi; line-height: 1.1; }
+.cell .num { font-size: max(10px, 16cqi); font-variant-numeric: tabular-nums; }
+.cell .sym { font-size: 38cqi; font-weight: 700; letter-spacing: -.02em; }
+.cell .nm { font-size: 12.6cqi; white-space: nowrap; }
+.cell:lang(vi) .nm { font-size: 12cqi; letter-spacing: -.02em; }
+.cell:hover { transform: scale(1.1); box-shadow: 0 4px 14px #16262b40; position: relative; z-index: 1; }
+.cell.dim { opacity: .2; }
+.series { align-self: center; font-size: .75rem; line-height: 1.25; color: var(--ink-2); text-align: center; }
+.gap { grid-row: 8; height: 14px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.legend button { display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px 5px 7px; border: 1px solid transparent; border-radius: 5px; background: transparent; font-size: .875rem; }
+.legend button::before { content: ""; width: 16px; height: 16px; border-radius: 3px; background: var(--c); }
+.legend button:hover { border-color: var(--line); background: var(--surface); }
+.legend button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.empty { margin: 0; font-size: .9375rem; }
+.empty:empty { display: none; }
+
+/* The gap above the transition metals holds the filters on wide screens. */
+@media (min-width: 1100px) {
+  .legend { position: absolute; z-index: 2; left: calc(100% / 18 * 2 + 20px); width: calc(100% / 18 * 10 - 40px); top: 6px; }
+  .empty { position: absolute; left: calc(100% / 18 * 2 + 28px); top: 120px; }
+}
+@media (max-width: 1099px) {
+  .legend { margin-bottom: 12px; }
+  .empty { margin-bottom: 12px; }
+  .scroller { overflow-x: auto; margin-inline: calc(-1 * clamp(16px, 2.4vw, 36px)); padding: 6px clamp(16px, 2.4vw, 36px) 12px; }
+  .table { width: 1340px; }
+}
+
+/* Dialog */
+dialog {
+  width: min(1180px, 100vw - 32px);
+  height: min(780px, 100dvh - 32px);
+  max-width: none; max-height: none;
+  padding: 0; border: 0; border-radius: 10px;
+  background: var(--surface); color: var(--ink);
+  overflow: hidden;
+}
+dialog:focus-visible { outline: none; }
+dialog[open] { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+dialog::backdrop { background: #16262bb3; }
+body:has(dialog[open]) { overflow: hidden; }
+
+.stage { position: relative; min-height: 0; background: color-mix(in srgb, var(--c) 38%, #fff); }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+.stage-error { position: absolute; inset: 40% 24px auto; text-align: center; }
+.key { position: absolute; top: 16px; left: 18px; margin: 0; padding: 0; list-style: none; font-size: .875rem; pointer-events: none; }
+.key li { display: flex; align-items: center; gap: 8px; }
+.key i { width: 11px; height: 11px; border-radius: 50%; }
+.key .p { background: #d23f2a; } .key .n { background: #7d8a8f; } .key .e { background: #1d4fa8; }
+.controls { position: absolute; bottom: 16px; left: 18px; display: flex; gap: 6px; }
+.controls button, .bar button { min-height: 36px; padding: 4px 13px; border: 1px solid #16262b59; border-radius: 6px; background: #ffffffb3; font-size: .875rem; }
+.controls button:hover, .bar button:hover { background: #fff; border-color: var(--ink); }
+
+.details { overflow-y: auto; padding: 18px 28px 28px; outline: none; }
+.bar { display: flex; gap: 6px; margin-bottom: 22px; }
+.bar #close { margin-left: auto; background: var(--ink); color: #fff; border-color: var(--ink); }
+.bar button:disabled { visibility: hidden; }
+.title { display: flex; align-items: center; gap: 18px; }
+.big { flex: none; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 6px; background: var(--c); font-size: 2.75rem; font-weight: 700; letter-spacing: -.03em; }
+h2 { margin: 0; font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; }
+.title p { margin: 4px 0 0; color: var(--ink-2); }
+.summary { margin: 18px 0 0; max-width: 65ch; }
+h3 { margin: 24px 0 8px; font-size: 1rem; }
+.shells { display: flex; flex-wrap: wrap; gap: 6px; }
+.shells button { min-width: 46px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: none; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.shells small { display: block; color: var(--ink-2); }
+.shells button:hover, .shells button[aria-pressed="true"] { background: var(--c); border-color: var(--ink); }
+.shells button:hover small, .shells button[aria-pressed="true"] small { color: var(--ink); }
+.config { margin: 10px 0 0; }
+.config sup { font-size: .7em; line-height: 0; }
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 10.5em 1fr; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+dt { color: var(--ink-2); }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
+.note { margin: 12px 0 0; font-size: .8125rem; color: var(--ink-2); }
+.more { margin: 16px 0 0; }
+
+@media (max-width: 800px) {
+  dialog { width: 100vw; height: 100dvh; border-radius: 0; }
+  dialog[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 42dvh minmax(0, 1fr); }
+  .details { padding: 14px 18px 24px; }
+  .big { width: 68px; height: 68px; font-size: 2rem; }
+  h2 { font-size: 1.625rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cell { transition: none; } }
